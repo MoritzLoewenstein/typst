@@ -774,22 +774,25 @@ fn segmented_rect(
     // insert stroked sides below filled sides
     let mut stroke_insert = 0;
 
-    // fill shape with inner curve
+    // Fill beneath the strokes.
     if let Some(fill) = fill {
         let mut curve = Curve::new();
-        let c = corners.get_ref(Corner::TopLeft);
-        if c.arc() {
-            curve.arc_move(c.start(), c.center(), c.end());
-        } else {
-            curve.move_(c.center());
-        }
-
-        for corner in [Corner::TopRight, Corner::BottomRight, Corner::BottomLeft] {
-            let c = corners.get_ref(corner);
-            if c.arc() {
-                curve.arc_line(c.start(), c.center(), c.end());
+        for c in corners.iter() {
+            // The middle stroke curve uses the thinner adjacent stroke. For
+            // the fill, use the thicker one so it covers the inner stroke
+            // contour even when the adjacent widths differ.
+            let r = (c.radius - c.stroke_width_before().max(c.stroke_width_after()))
+                .max(Abs::zero());
+            let start = c.rotate(Point::with_y(r));
+            let center = c.rotate(Point::new(r, r));
+            let end = c.rotate(Point::with_x(r));
+            if c.corner == Corner::TopLeft {
+                curve.move_(start);
             } else {
-                curve.line(c.center());
+                curve.line(start);
+            }
+            if r > Abs::zero() {
+                curve.arc(start, center, end);
             }
         }
         curve.close();

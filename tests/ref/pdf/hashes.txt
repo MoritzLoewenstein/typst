@@ -907,6 +907,8 @@ fe1ece9da8dac10ae404ac3b12bc27d3 issue-8261-string-as-non-numeric
 229365ad0f7a4e818356c1145a1b7fc8 issue-8383-headers-pdf-ua
 922565f3d781d6a6775a4c7f32c95514 issue-852-mat-type
 5f288493a26ac687f1443276cd112e0c issue-8520-script-stylistic-set
+cc07ba4e86756fb39ecbb981bda51dd5 issue-8583-rounded-stroke-fill-gap
+2d91d0c969a43b343f2bcb5b30c99d7b issue-8583-rounded-stroke-fill-gap-zero-width
 1853e1ae16e2c048ce9803063a79b9d5 issue-8648-enum-gap
 027de1c8798f0213036fe3707cb0845e issue-886-args-sink
 95c51c0e352baa3496a13869d393cee4 issue-8931-justify-trailing-tracking
