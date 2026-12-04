@@ -1172,7 +1172,7 @@ impl ControlPoints {
 
     /// Radius of the inner arc.
     pub fn radius_inner(&self) -> Abs {
-        (self.radius - 2.0 * self.stroke_width_before().max(self.stroke_width_after()))
+        (self.radius() - self.stroke_width_before().max(self.stroke_width_after()))
             .max(Abs::zero())
     }
 

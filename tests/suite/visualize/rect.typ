@@ -103,6 +103,30 @@
 // Error: 15-38 unexpected key "cake", valid keys are "top-left", "top-right", "bottom-right", "bottom-left", "left", "top", "right", "bottom", and "rest"
 #rect(radius: (left: 10pt, cake: 5pt))
 
+--- issue-8583-rounded-stroke-fill-gap paged ---
+// Enlarge the circular inner stroke radius without changing the fill contour.
+#set page(width: 100pt, height: 108pt, margin: 20pt)
+#rect(
+  height: 2cm, width: 2cm,
+  radius: (bottom: 100%),
+  stroke: (bottom: 2em + red, x: .25pt + red),
+  fill: blue,
+)
+
+--- issue-8583-rounded-stroke-fill-gap-zero-width paged ---
+// Check both fragments of the zero-width sharp-gradient example.
+#set page(width: 104pt, height: 72pt, margin: 12pt)
+#block(
+  width: 80pt, height: 78pt, breakable: true, radius: 16pt,
+  fill: rgb("e9f0fa"),
+  stroke: (
+    top: 9pt + red,
+    left: 3pt + blue,
+    bottom: 3pt + blue,
+    right: 0pt + gradient.linear(red, blue, angle: 90deg).sharp(2),
+  ),
+)
+
 --- issue-1825-rect-overflow paged ---
 #set page(width: 17.8cm)
 #set par(justify: true)
