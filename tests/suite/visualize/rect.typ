@@ -103,6 +103,21 @@
 // Error: 15-38 unexpected key "cake", valid keys are "top-left", "top-right", "bottom-right", "bottom-left", "left", "top", "right", "bottom", and "rest"
 #rect(radius: (left: 10pt, cake: 5pt))
 
+--- rect-elliptical-inner-border-clip paged ---
+// Content clips to the same inner ellipse as the border. A radius at or below
+// the thickest border width instead produces a square inner corner.
+#set page(width: auto, height: auto, margin: 12pt)
+#grid(
+  columns: 3,
+  gutter: 12pt,
+  ..(8pt, 9pt, 16pt).map(r => block(
+    width: 60pt, height: 45pt, radius: r, clip: true,
+    stroke: (top: 9pt + red, right: 0pt, bottom: 1pt + green, left: 3pt + blue),
+    fill: yellow,
+    place(rect(width: 100pt, height: 100pt, fill: aqua, stroke: none)),
+  )),
+)
+
 --- issue-1825-rect-overflow paged ---
 #set page(width: 17.8cm)
 #set par(justify: true)

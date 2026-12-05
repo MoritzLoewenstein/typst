@@ -636,9 +636,10 @@ pub fn clip_rect(
 
     let mut curve = Curve::new();
     if corners.top_left.arc_inner() {
-        curve.arc_move(
+        curve.move_(corners.top_left.start_inner());
+        corners.top_left.inner_arc(
+            &mut curve,
             corners.top_left.start_inner(),
-            corners.top_left.center_inner(),
             corners.top_left.end_inner(),
         );
     } else {
@@ -646,11 +647,8 @@ pub fn clip_rect(
     }
     for corner in [&corners.top_right, &corners.bottom_right, &corners.bottom_left] {
         if corner.arc_inner() {
-            curve.arc_line(
-                corner.start_inner(),
-                corner.center_inner(),
-                corner.end_inner(),
-            );
+            curve.line(corner.start_inner());
+            corner.inner_arc(&mut curve, corner.start_inner(), corner.end_inner());
         } else {
             curve.line(corner.center_inner());
         }
@@ -972,7 +970,8 @@ fn fill_segment(
         let c = corners.get_ref(start);
 
         if c.arc_inner() {
-            curve.arc_move(c.end_inner(), c.center_inner(), c.mid_inner());
+            curve.move_(c.end_inner());
+            c.inner_arc(&mut curve, c.end_inner(), c.mid_inner());
         } else {
             curve.move_(c.end_inner());
         }
@@ -1008,7 +1007,8 @@ fn fill_segment(
             curve.line(c.end_outer());
         }
         if c.arc_inner() {
-            curve.arc_line(c.end_inner(), c.center_inner(), c.start_inner());
+            curve.line(c.end_inner());
+            c.inner_arc(&mut curve, c.end_inner(), c.start_inner());
         } else {
             curve.line(c.center_inner());
         }
@@ -1021,7 +1021,8 @@ fn fill_segment(
         }
         c.end_cap(&mut curve, end_cap);
         if c.arc_inner() {
-            curve.arc_line(c.mid_inner(), c.center_inner(), c.start_inner());
+            curve.line(c.mid_inner());
+            c.inner_arc(&mut curve, c.mid_inner(), c.start_inner());
         }
     }
 
@@ -1030,7 +1031,8 @@ fn fill_segment(
     while current != start {
         let c = corners.get_ref(current);
         if c.arc_inner() {
-            curve.arc_line(c.end_inner(), c.center_inner(), c.start_inner());
+            curve.line(c.end_inner());
+            c.inner_arc(&mut curve, c.end_inner(), c.start_inner());
         } else {
             curve.line(c.center_inner());
         }
@@ -1049,23 +1051,11 @@ fn fill_segment(
 
 /// Helper to calculate different control points for the corners.
 /// Clockwise orientation from start to end.
-/// ```text
-/// O-------------------EO  ---   - Z: Zero/Origin ({x: 0, y: 0} for top left corner)
-/// |\   ___----'''     |    |    - O: Outer: intersection between the straight outer lines
-/// | \ /               |    |    - S_: start
-/// |  MO               |    |    - M_: midpoint
-/// | /Z\  __-----------E    |    - E_: end
-/// |/   \M             |    ro   - r_: radius
-/// |    /\             |    |    - middle of the stroke
-/// |   /  \            |    |      - arc from S through M to E with center C and radius r
-/// |  |    MI--EI-------    |    - outer curve
-/// |  |  /  \               |      - arc from SO through MO to EO with center CO and radius ro
-/// SO | |    \         CO  ---   - inner curve
-/// |  | |     \                    - arc from SI through MI to EI with center CI and radius ri
-/// |--S-SI-----CI      C
-///      |--ri--|
-///    |-------r--------|
-/// ```
+///
+/// The outer contour is circular. Between two adjacent borders, the inner
+/// contour is elliptical. Missing sides retain circular contours for Typst's
+/// caps. The color join follows the line from the outer corner to the inner
+/// contour's center.
 struct ControlPoints {
     radius: Abs,
     stroke_after: Option<Abs>,
@@ -1154,8 +1144,8 @@ impl ControlPoints {
         let r = self.radius_inner();
 
         self.rotate(Point {
-            x: self.stroke_width_before() + r,
-            y: self.stroke_width_after() + r,
+            x: self.stroke_width_before() + r.x,
+            y: self.stroke_width_after() + r.y,
         })
     }
 
@@ -1170,28 +1160,28 @@ impl ControlPoints {
             .max(Abs::zero())
     }
 
-    /// Radius of the inner arc.
-    pub fn radius_inner(&self) -> Abs {
-        (self.radius - 2.0 * self.stroke_width_before().max(self.stroke_width_after()))
-            .max(Abs::zero())
+    /// Inner radii in the local top-left coordinate system.
+    pub fn radius_inner(&self) -> Size {
+        // Keep the circular contour for Typst's caps on missing sides.
+        if self.stroke_before.is_none() || self.stroke_after.is_none() {
+            let r = (self.radius
+                - 2.0 * self.stroke_width_before().max(self.stroke_width_after()))
+            .max(Abs::zero());
+            return Size::splat(r);
+        }
+
+        // CSS subtracts the full adjacent border width on each axis. Unequal
+        // widths therefore yield an ellipse, not a smaller circle.
+        let radii = Size::new(
+            self.radius - 2.0 * self.stroke_width_before(),
+            self.radius - 2.0 * self.stroke_width_after(),
+        );
+        if radii.any(|r| *r <= Abs::zero()) { Size::zero() } else { radii }
     }
 
     /// Middle of the corner on the outside of the stroke.
     pub fn mid_outer(&self) -> Point {
-        let c_i = self.center_inner();
-        let c_o = self.center_outer();
-        let o = self.outer();
-        let r = self.radius_outer();
-
-        // https://math.stackexchange.com/a/311956
-        // intersection between the line from inner center to outside and the outer arc
-        let a = (o.x - c_i.x).scalar().powi(2) + (o.y - c_i.y).scalar().powi(2);
-        let b = 2.0 * (o.x - c_i.x).scalar() * (c_i.x - c_o.x).scalar()
-            + 2.0 * (o.y - c_i.y).scalar() * (c_i.y - c_o.y).scalar();
-        let c = (c_i.x - c_o.x).scalar().powi(2) + (c_i.y - c_o.y).scalar().powi(2)
-            - r.scalar().powi(2);
-        let t = (-b + (b * b - 4.0 * a * c).max(0.0.into()).sqrt()) / (2.0 * a);
-        c_i + t.get() * (o - c_i)
+        self.mid_on_arc(self.center_outer(), Size::splat(self.radius_outer()))
     }
 
     /// Middle of the corner in the middle of the stroke.
@@ -1205,9 +1195,64 @@ impl ControlPoints {
     /// Middle of the corner on the inside of the stroke.
     pub fn mid_inner(&self) -> Point {
         let center = self.center_inner();
+        let r = self.radius_inner();
+        let radii = match self.corner {
+            Corner::TopLeft | Corner::BottomRight => r,
+            Corner::TopRight | Corner::BottomLeft => Size::new(r.y, r.x),
+        };
+        self.mid_on_arc(center, radii)
+    }
+
+    /// Intersect the color join with a circular or elliptical contour.
+    fn mid_on_arc(&self, center: Point, radii: Size) -> Point {
+        if radii.any(|r| *r <= Abs::zero()) {
+            return center;
+        }
+
         let outer = self.outer();
-        let diff = outer - center;
-        center + diff / diff.hypot().to_raw() * self.radius_inner().to_raw()
+        let mut inner = self.center_inner();
+        if inner == outer {
+            inner = center;
+        }
+
+        // Normalize the ellipse to a unit circle and solve the ray intersection.
+        let x = (outer.x - center.x) / radii.x;
+        let y = (outer.y - center.y) / radii.y;
+        let dx = (inner.x - outer.x) / radii.x;
+        let dy = (inner.y - outer.y) / radii.y;
+        let a = dx * dx + dy * dy;
+        let b = 2.0 * (x * dx + y * dy);
+        let c = x * x + y * y - 1.0;
+        let t = (-b - (b * b - 4.0 * a * c).max(0.0).sqrt()) / (2.0 * a);
+        outer + t * (inner - outer)
+    }
+
+    /// Draw an inner arc, scaling a circular Bézier to the ellipse.
+    pub fn inner_arc(&self, curve: &mut Curve, start: Point, end: Point) {
+        if start == end {
+            return;
+        }
+        let center = self.center_inner();
+        let r = self.radius_inner();
+        let radii = match self.corner {
+            Corner::TopLeft | Corner::BottomRight => r,
+            Corner::TopRight | Corner::BottomLeft => Size::new(r.y, r.x),
+        };
+        if radii.x == radii.y {
+            curve.arc(start, center, end);
+            return;
+        }
+        let normalize = |p: Point| {
+            Point::new(
+                Abs::raw((p.x - center.x) / radii.x),
+                Abs::raw((p.y - center.y) / radii.y),
+            )
+        };
+        let [a, b] = bezier_arc_control(normalize(start), Point::zero(), normalize(end));
+        let scale = |p: Point| {
+            center + Point::new(p.x.to_raw() * radii.x, p.y.to_raw() * radii.y)
+        };
+        curve.cubic(scale(a), scale(b), end);
     }
 
     /// If an outer arc is required.
@@ -1221,7 +1266,7 @@ impl ControlPoints {
 
     /// If an inner arc is required.
     pub fn arc_inner(&self) -> bool {
-        self.radius_inner() > Abs::zero()
+        self.radius_inner().all(|r| *r > Abs::zero())
     }
 
     /// Start of the corner on the outside of the stroke.
@@ -1241,7 +1286,7 @@ impl ControlPoints {
     pub fn start_inner(&self) -> Point {
         self.rotate(Point {
             x: self.stroke_width_before(),
-            y: self.stroke_width_after() + self.radius_inner(),
+            y: self.stroke_width_after() + self.radius_inner().y,
         })
     }
 
@@ -1261,7 +1306,7 @@ impl ControlPoints {
     /// End of the corner on the inside of the stroke.
     pub fn end_inner(&self) -> Point {
         self.rotate(Point {
-            x: self.stroke_width_before() + self.radius_inner(),
+            x: self.stroke_width_before() + self.radius_inner().x,
             y: self.stroke_width_after(),
         })
     }
@@ -1351,6 +1396,10 @@ trait CurveExt {
 
 impl CurveExt for Curve {
     fn arc(&mut self, start: Point, center: Point, end: Point) {
+        // A zero-width border can put the color join at an arc's endpoint.
+        if start == end {
+            return;
+        }
         let arc = bezier_arc_control(start, center, end);
         self.cubic(arc[0], arc[1], end);
     }
