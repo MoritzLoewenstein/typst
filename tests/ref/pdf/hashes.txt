@@ -1664,14 +1664,14 @@ d6d1f17fea44974c7189d23ceeac5ae2 rect-cap-variations-radius-2-3-of-stroke-thickn
 d5b2a037133ddc0f0da9bbd9684dbb3d rect-cap-variations-radius-4-3-of-stroke-thickness
 a0ff43078cac146c33054d353f10f11a rect-cap-variations-radius-same-as-stroke-thickness
 4dd03ce502c52abf42f1b4393a020ddf rect-customization
-191195904735cea5a3174cf7362f54d1 rect-elliptical-inner-border-clip
+f55be4178b0290d2db4f78f2e3e378b4 rect-elliptical-inner-border-clip
 32e58f6a320d5716c842b621550f21b9 rect-fill-stroke
 475bbf6a97eb019c5a8227f26e0d8057 rect-size-beyond-default
 1bd341d170a9f21331f6e676032e3ca7 rect-stroke
 918d863cf902453b4c5ee38780d0e75c rect-stroke-caps
-7c2a4d93035ea5713745293634e700cc rect-stroke-variations-with-radius
-7b6242685ccf217956fd67a5ef1915a8 rect-stroke-variations-with-radius-and-adjacent-thin-stroke
-b453ebf64edec56eda56f91237b91a1d rect-stroke-variations-with-radius-and-adjacent-zero-width-stroke
+6d1fd5a002a0734bcf5ebde98443287b rect-stroke-variations-with-radius
+41132cb4227ff1e1a32b0610b26ec4fd rect-stroke-variations-with-radius-and-adjacent-thin-stroke
+1a387cb0491c4ece32979002e41251c5 rect-stroke-variations-with-radius-and-adjacent-zero-width-stroke
 a88351c510040d118c9d54c70e1269ef rect-stroke-variations-without-radius
 bc459c74bb4646a85d443e8b4c7d22c5 ref-basic
 83149f7b264970ff542b09f5e7fd3832 ref-form-page
@@ -1871,7 +1871,7 @@ abdfcb941dcf44d96aec9200a327006d stack-basic
 0c3bd2298b047120de1c1635c5e0e270 std-math
 97c5a7ef7106a5aabc2e7c2ada18c6c9 strike-background
 3a6d2360d6912c326fc227da93e7bda3 strike-with
-e3d3b5092aa75c53725052f914b160d4 stroke-composition
+6da02760dad40f40eafdce2260bea02e stroke-composition
 bd764124d48e0ddfdcc38a27a27d1f42 stroke-folding
 206724d322ba4e5521144b983f33bd3d stroke-text
 af9537526f4bbe6ff694fe12dd26ec47 stroke-zero-thickness
