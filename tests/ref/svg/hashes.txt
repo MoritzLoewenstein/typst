@@ -245,7 +245,7 @@ c4159f24c7ad93257b76351ee71769a4 figure-localization-zh
 19cfa37cafd81c413a3a1ae8908a627d figure-par
 eb3addb849b02cb212d983d535fdf226 figure-placement
 d7e228167b551799054166790525735c figure-table
-4c034415e4a68876f746b2975cf2c262 figure-theorem
+3948135ccf710e71f68e2c281cea3c9c figure-theorem
 aac6d1d342942883ff4f159ca53595bc float-display
 20e65a5cd476dcc7044b75f24b6c6701 flow-first-region-counter-update
 4d44a97f99757bcc6e6e977c5ebf2ede flow-first-region-counter-update-and-placed
@@ -294,11 +294,11 @@ e1dd84a3bbe74f2867d4568997582423 for-loop-basic
 8d978a6edb318ad83e52eb2e7442d1d5 form-basic-pdf-ua-1
 731129c21d135bdd44b0747725b049bd form-button
 b3d96e9f5ed46fc55048be470998f496 form-checkbox
-422e283b45c4bfbb377e5b5e938e581d form-choice
+4caccb84dc07d01babec1f0d41d4dffd form-choice
 a8bce1f53ed12f7cff6c03783a9484a1 form-choice-non-latin-options
 f88efaffdeb98f0ee4568c2485eabcad form-counter
 60748bb783307f9efb11be7cda20da4f form-counter-same-widget
-29906b65b89320dc966ad863cde3d277 form-gradient-fill
+8222e53bf11f4e71e601948298bcea75 form-gradient-fill
 99107bc7cf30711c588be5f92f6ee16c form-hide
 14bac26600dea13e95d3a3736c228dfb form-multiple
 4f0b340d26f726bdb3e9d290ea6675dc form-place-circle-on-textbox
@@ -308,7 +308,7 @@ f74e1377fb4a171da897dcf49d344ad0 form-radio
 3e392a8fdb661fd442e8038db05c0ffd form-signature
 1414d8d5044fc929cee675d98323ce16 form-tagged-in-button
 f5c2cb083bdd46576350312dc623f375 form-tagged-in-label
-61bb7244e25270b6b05eef1c2413a4ef form-textbox
+d82c860477442600dacd79b2d7b48d91 form-textbox
 9dfecdf81ca7faf81959d7b809439db9 form-textbox-auto-default-font
 d41a712ae98b80b6e08cfa98a53fe729 form-textbox-chinese-value
 b94a3dab00087213ffd6ff58a2c35df3 form-textbox-fixed-width-no-separators
@@ -336,7 +336,7 @@ a21f0900201c80aa1add7ad20a89b9d3 gradient-conic-stroke
 4ee46e86a0492903f31e61c98e238051 gradient-conic-text
 9c09580c3a48c32d684b4145a853919d gradient-curve-stroke
 b1f40e6132050bdbc22078a636791ddc gradient-curve-stroke-quad
-e04248bcb8fdb955c8f21f2580a251a1 gradient-fill-and-stroke
+0251759832a08309065c1d9a37b49fc0 gradient-fill-and-stroke
 3c1e3d7c5ab748e593dae8651b926d26 gradient-line-cap
 9c09580c3a48c32d684b4145a853919d gradient-line-stroke
 b7c10b3db73b209d5fb24f9ee651249d gradient-linear-angled
@@ -641,7 +641,7 @@ d3c8375eee329e9fb76b3d55119f6a0e highlight-bounds
 e6dc61066e3de399c7a64adead051fd8 highlight-edges
 849964848cb8f2f1423dbcb3526d4d5f highlight-edges-bounds
 dfc719cc366b8f708b70fae7ed9ef561 highlight-radius
-6994448cbbb53dfd491f58ff22135bf6 highlight-stroke
+4c87a57e9fc7dd9c62a89c0b1392a3a7 highlight-stroke
 93b1e8ed11dc2c78fb2f790447484763 html-frame-in-layout
 da12af82efd5656a117722aec072acc5 hyphenate
 945499ca668fd291db5c55a01dd048c1 hyphenate-between-shape-runs
@@ -890,7 +890,7 @@ aee17aa3505fce3191693f5b90a4cb4a issue-7541-justify-with-zero-width-space
 9b039e70eed64196973bfe87b63989b9 issue-758-link-repeat
 5de5806da829a5f244c91f2ebe4b4ec7 issue-785-cite-locate
 7cebe3edfd995e8e8ff41448852673a3 issue-7872-negative-scale
-366fcb9e4d729259ba5ed7a60884efb4 issue-7901-rect-negative-dimensions-radius
+630b970eeee42b82a26598775268df61 issue-7901-rect-negative-dimensions-radius
 d6fe56fb1defeced8b9444ba88c4a703 issue-792-newline-space-discarding
 f47e8b81aae825ddeedb7f35123ae9be issue-7991-show-text-symbol-grapheme-sliced
 787eee28e0ecf53513948ef24d29556d issue-80-emoji-linebreak
@@ -902,6 +902,8 @@ e757b359586c26a3453ab45df86c1591 issue-8261-string-as-non-numeric
 49c58d52a09c8a0e2941f0c9b3e02a26 issue-8372-stretched-glyphs
 c09d6d3c63dcd6a04c2daea43e75e0cb issue-852-mat-type
 d2c75477a39f501e64b586e9154160c4 issue-8520-script-stylistic-set
+f375faf0cee649a21f48d9920e9a56a0 issue-8583-rounded-stroke-fill-gap
+0e2f77280b17002cf223fd3ba5336056 issue-8583-rounded-stroke-fill-gap-zero-width
 32f5c5d2ec1fa8f20c77ac7552e25131 issue-8648-enum-gap
 da43cee0ff9ba707d843f89147cd6be0 issue-886-args-sink
 740b4fe285259a40f74da27ae44d4e63 issue-8931-justify-trailing-tracking
@@ -1335,7 +1337,7 @@ c9d1ad71c533dd7ebced2c18e62ad22d math-root-frame-size-index
 b90a3dcc70347ce2b49e508c35ad35f1 math-root-index-cramped
 033a09606c7a2be0fc120fe42fe8f552 math-root-large-body
 f5bc5b8dac5a2adf520874fc7b54318b math-root-large-index
-f04786397ab3ae38d8da9f9f9906c0bf math-root-line-fill-stroke
+fbd510c3bafda379a3c44a518008ffa0 math-root-line-fill-stroke
 dae42d9e4423415424378beba16b5949 math-root-precomposed
 3a0ca503fe6fac77ca643e688842d45e math-root-radical-attachment
 ab9f9f509eaaabb8415b1ed6c9c0c3e5 math-root-show-rule-1
@@ -1655,9 +1657,10 @@ f13e6f735260e43393ffb0cab3b466e5 rect-adjacent-dashed-stroke-thickness-change
 3eca78973947db082427ab0129e5e19a rect-cap-variations-radius-2-3-of-stroke-thickness
 d757787630bf015c778427503bb8a541 rect-cap-variations-radius-4-3-of-stroke-thickness
 42e30111c6cae44c887ba05e080c1640 rect-cap-variations-radius-same-as-stroke-thickness
-9d2dd41dd7c56a946c19b65d09b3be61 rect-customization
-c3ff3fb110ae6d68bbeaf39cf64913df rect-elliptical-inner-border-clip
+544b21f779d2454c2def6107fb812429 rect-customization
+1af4c44f9f134d4e87a3ee443e20b0fe rect-elliptical-inner-border-clip
 7dcc7c108c08442c06e83ed81cfc8430 rect-fill-stroke
+84e2791e11309eba0c8fcba7330b7675 rect-rounded-background-under-border
 1145df8857653b1b60d536809ac5cfc0 rect-size-beyond-default
 3c4b9b4a03b7d4c01e91d019dd68cdc1 rect-stroke
 b3c4eab088b6ee2d278334ff0b0448de rect-stroke-caps
@@ -1722,7 +1725,7 @@ e1d1eeae3f530fe587a3afee157ad0a4 show-selector-realistic
 e17429de5a0bd5fb5e946a74425b6139 show-selector-replace
 cd51ac187e3919521e7a39bd3243eb91 show-selector-replace-and-show-set
 fd602a288ece5ad9c90e0435d6106912 show-selector-shadowed-builtin-with-std
-dfba17da8c1ff97b043a9f5fa3b10824 show-selector-where
+22ef95d3b4c23d4904844b286a9fe16e show-selector-where
 2a22f1d92aea0d810dabc9be0a05e1e1 show-set-on-layoutable-element
 9f50bdb31d55cb388e36d34c694ca7bc show-set-on-same-element
 92eb242a98e84d81709e860d4a9878bf show-set-override
