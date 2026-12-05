@@ -1053,9 +1053,9 @@ fn fill_segment(
 /// Clockwise orientation from start to end.
 ///
 /// The outer contour is circular. Between two adjacent borders, the inner
-/// contour is elliptical. Missing sides retain circular contours for Typst's
-/// caps. The color join follows the line from the outer corner to the inner
-/// contour's center.
+/// contour is elliptical and the color join follows the line between the
+/// rectangle's outer and inner unrounded corners. Missing sides retain
+/// circular contours for Typst's caps.
 struct ControlPoints {
     radius: Abs,
     stroke_after: Option<Abs>,
@@ -1210,7 +1210,13 @@ impl ControlPoints {
         }
 
         let outer = self.outer();
-        let mut inner = self.center_inner();
+        // Chromium's color join runs through the outer and inner rectangle
+        // corners. Retain Typst's radial split for a missing-side cap.
+        let mut inner = if self.stroke_before.is_some() && self.stroke_after.is_some() {
+            self.rotate(Point::new(self.stroke_width_before(), self.stroke_width_after()))
+        } else {
+            self.center_inner()
+        };
         if inner == outer {
             inner = center;
         }
