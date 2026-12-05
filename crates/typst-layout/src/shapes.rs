@@ -772,22 +772,18 @@ fn segmented_rect(
     // insert stroked sides below filled sides
     let mut stroke_insert = 0;
 
-    // fill shape with inner curve
+    // As with CSS background-clip: border-box, paint beneath the whole border.
     if let Some(fill) = fill {
         let mut curve = Curve::new();
-        let c = corners.get_ref(Corner::TopLeft);
-        if c.arc() {
-            curve.arc_move(c.start(), c.center(), c.end());
-        } else {
-            curve.move_(c.center());
-        }
-
-        for corner in [Corner::TopRight, Corner::BottomRight, Corner::BottomLeft] {
-            let c = corners.get_ref(corner);
-            if c.arc() {
-                curve.arc_line(c.start(), c.center(), c.end());
+        for c in corners.iter() {
+            let start = c.start_outer();
+            if c.corner == Corner::TopLeft {
+                curve.move_(start);
             } else {
-                curve.line(c.center());
+                curve.line(start);
+            }
+            if c.arc_outer() {
+                curve.arc(start, c.center_outer(), c.end_outer());
             }
         }
         curve.close();

@@ -103,6 +103,30 @@
 // Error: 15-38 unexpected key "cake", valid keys are "top-left", "top-right", "bottom-right", "bottom-left", "left", "top", "right", "bottom", and "rest"
 #rect(radius: (left: 10pt, cake: 5pt))
 
+--- issue-8583-rounded-stroke-fill-gap paged ---
+// An elliptical inner border must meet the fill at both lower corners.
+#set page(width: 100pt, height: 108pt, margin: 20pt)
+#rect(
+  height: 2cm, width: 2cm,
+  radius: (bottom: 100%),
+  stroke: (bottom: 2em + red, x: .25pt + red),
+  fill: blue,
+)
+
+--- issue-8583-rounded-stroke-fill-gap-zero-width paged ---
+// The top border takes the full corner beside a zero-width side, on both pages.
+#set page(width: 104pt, height: 72pt, margin: 12pt)
+#block(
+  width: 80pt, height: 78pt, breakable: true, radius: 16pt,
+  fill: rgb("e9f0fa"),
+  stroke: (
+    top: 9pt + red,
+    left: 3pt + blue,
+    bottom: 3pt + blue,
+    right: 0pt + gradient.linear(red, blue, angle: 90deg).sharp(2),
+  ),
+)
+
 --- rect-elliptical-inner-border-clip paged ---
 // Content clips to the same inner ellipse as the border. A radius at or below
 // the thickest border width instead produces a square inner corner.
@@ -115,6 +139,20 @@
     stroke: (top: 9pt + red, right: 0pt, bottom: 1pt + green, left: 3pt + blue),
     fill: yellow,
     place(rect(width: 100pt, height: 100pt, fill: aqua, stroke: none)),
+  )),
+)
+
+--- rect-rounded-background-under-border paged ---
+// The background reaches the outer border contour, including beneath the
+// translucent stroke and between dashes, not just the inner half of the stroke.
+#set page(width: auto, height: auto, margin: 12pt)
+#grid(
+  columns: 2,
+  gutter: 12pt,
+  ..(none, "dashed").map(dash => rect(
+    width: 60pt, height: 45pt, radius: 16pt,
+    fill: blue,
+    stroke: (paint: red.transparentize(50%), thickness: 8pt, dash: dash),
   )),
 )
 
